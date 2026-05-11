@@ -1,0 +1,654 @@
+ <!DOCTYPE html> 
+<html lang="uz"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>Ko‘p Tillik Premium Sayt</title> 
+ 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> 
+ 
+<style> 
+ 
+*{ 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+} 
+ 
+body{ 
+    font-family:'Poppins',sans-serif; 
+    background:#050505; 
+    color:white; 
+    overflow-x:hidden; 
+} 
+ 
+/* BLUR BACKGROUND */ 
+ 
+.blur1, 
+.blur2, 
+.blur3{ 
+    position:fixed; 
+    border-radius:50%; 
+    filter:blur(100px); 
+    z-index:-1; 
+} 
+ 
+.blur1{ 
+    width:300px; 
+    height:300px; 
+    background:#ff006e; 
+    top:-100px; 
+    left:-100px; 
+} 
+ 
+.blur2{ 
+    width:350px; 
+    height:350px; 
+    background:#ff7b00; 
+    bottom:-120px; 
+    right:-120px; 
+} 
+ 
+.blur3{ 
+    width:250px; 
+    height:250px; 
+    background:#7b2cff; 
+    top:40%; 
+    left:40%; 
+} 
+ 
+/* NAVBAR */ 
+ 
+nav{ 
+    width:100%; 
+    position:fixed; 
+    top:0; 
+    left:0; 
+    padding:18px 8%; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    background:rgba(0,0,0,0.4); 
+    backdrop-filter:blur(15px); 
+    z-index:1000; 
+} 
+ 
+.logo{ 
+    font-size:30px; 
+    font-weight:800; 
+    background:linear-gradient(45deg,#ff006e,#ff7b00); 
+    -webkit-background-clip:text; 
+    -webkit-text-fill-color:transparent; 
+} 
+ 
+.menu{ 
+    display:flex; 
+    align-items:center; 
+    gap:25px; 
+} 
+ 
+.menu a{ 
+    color:white; 
+    text-decoration:none; 
+    transition:0.3s; 
+} 
+ 
+.menu a:hover{ 
+    color:#ff7b00; 
+} 
+ 
+select{ 
+    background:#111; 
+    border:1px solid #444; 
+    color:white; 
+    padding:10px 15px; 
+    border-radius:10px; 
+    outline:none; 
+} 
+ 
+/* HERO */ 
+ 
+.hero{ 
+    min-height:100vh; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    padding:140px 8% 80px; 
+    gap:50px; 
+    flex-wrap:wrap; 
+} 
+ 
+.hero-text{ 
+    flex:1; 
+    min-width:300px; 
+} 
+ 
+.hero-text h1{ 
+    font-size:72px; 
+    line-height:1.1; 
+    margin-bottom:20px; 
+} 
+ 
+.gradient{ 
+    background:linear-gradient(45deg,#ff006e,#ff7b00); 
+    -webkit-background-clip:text; 
+    -webkit-text-fill-color:transparent; 
+} 
+ 
+.hero-text p{ 
+    color:#d0d0d0; 
+    line-height:1.8; 
+    margin-bottom:35px; 
+    font-size:18px; 
+} 
+ 
+.buttons{ 
+    display:flex; 
+    gap:20px; 
+    flex-wrap:wrap; 
+} 
+ 
+.btn{ 
+    padding:15px 35px; 
+    border:none; 
+    border-radius:50px; 
+    cursor:pointer; 
+    font-size:16px; 
+    font-weight:600; 
+    transition:0.4s; 
+} 
+ 
+.btn1{ 
+    background:linear-gradient(45deg,#ff006e,#ff7b00); 
+    color:white; 
+} 
+ 
+.btn1:hover{ 
+    transform:translateY(-5px); 
+} 
+ 
+.btn2{ 
+    background:transparent; 
+    border:2px solid #ff7b00; 
+    color:white; 
+} 
+ 
+.btn2:hover{ 
+    background:#ff7b00; 
+} 
+ 
+/* CARD */ 
+ 
+.hero-card{ 
+    flex:1; 
+    min-width:320px; 
+} 
+ 
+.card{ 
+    background:rgba(255,255,255,0.05); 
+    border:1px solid rgba(255,255,255,0.1); 
+    backdrop-filter:blur(15px); 
+    padding:30px; 
+    border-radius:30px; 
+    animation:float 4s ease-in-out infinite; 
+} 
+ 
+@keyframes float{ 
+ 
+    0%{ 
+        transform:translateY(0); 
+    } 
+ 
+    50%{ 
+        transform:translateY(-12px); 
+    } 
+ 
+    100%{ 
+        transform:translateY(0); 
+    } 
+} 
+ 
+.card img{ 
+    width:100%; 
+    border-radius:20px; 
+    margin-bottom:20px; 
+} 
+ 
+.card h2{ 
+    margin-bottom:15px; 
+    font-size:30px; 
+} 
+ 
+.card p{ 
+    color:#cfcfcf; 
+} 
+ 
+.boxes{ 
+    margin-top:25px; 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); 
+    gap:15px; 
+} 
+ 
+.box{ 
+    background:linear-gradient(45deg,#ff006e,#ff7b00); 
+    padding:18px; 
+    border-radius:18px; 
+    text-align:center;
+ } 
+ 
+/* SERVICES */ 
+ 
+.services{ 
+    padding:100px 8%; 
+} 
+ 
+.title{ 
+    text-align:center; 
+    margin-bottom:60px; 
+} 
+ 
+.title h2{ 
+    font-size:48px; 
+    margin-bottom:10px; 
+} 
+ 
+.title p{ 
+    color:#cfcfcf; 
+} 
+ 
+.service-grid{ 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); 
+    gap:30px; 
+} 
+ 
+.service{ 
+    background:rgba(255,255,255,0.04); 
+    border:1px solid rgba(255,255,255,0.1); 
+    padding:35px; 
+    border-radius:25px; 
+    transition:0.4s; 
+} 
+ 
+.service:hover{ 
+    transform:translateY(-10px); 
+} 
+ 
+.icon{ 
+    width:70px; 
+    height:70px; 
+    border-radius:18px; 
+    background:linear-gradient(45deg,#ff006e,#ff7b00); 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    font-size:30px; 
+    margin-bottom:20px; 
+} 
+ 
+.service h3{ 
+    margin-bottom:15px; 
+    font-size:24px; 
+} 
+ 
+.service p{ 
+    color:#d0d0d0; 
+    line-height:1.7; 
+} 
+ 
+/* FOOTER */ 
+ 
+footer{ 
+    text-align:center; 
+    padding:30px; 
+    color:#999; 
+} 
+ 
+/* MOBILE */ 
+ 
+@media(max-width:900px){ 
+ 
+    .hero{ 
+        flex-direction:column; 
+        text-align:center; 
+    } 
+ 
+    .hero-text h1{ 
+        font-size:48px; 
+    } 
+ 
+    .buttons{ 
+        justify-content:center; 
+    } 
+ 
+    .menu a{ 
+        display:none; 
+    } 
+ 
+} 
+ 
+</style> 
+</head> 
+<body> 
+ 
+<div class="blur1"></div> 
+<div class="blur2"></div> 
+<div class="blur3"></div> 
+ 
+<!-- NAVBAR --> 
+ 
+<nav> 
+ 
+    <div class="logo">DigitalX</div> 
+ 
+    <div class="menu"> 
+ 
+        <a href="#">Home</a> 
+        <a href="#">Services</a> 
+        <a href="#">Portfolio</a> 
+        <a href="#">Contact</a> 
+ 
+        <select id="language"> 
+ 
+            <option value="uz">🇺🇿 O‘zbek</option> 
+            <option value="en">🇺🇸 English</option> 
+            <option value="ru">🇷🇺 Русский</option> 
+            <option value="tr">🇹🇷 Türkçe</option> 
+            <option value="ar">🇸🇦 العربية</option> 
+            <option value="fr">🇫🇷 Français</option> 
+            <option value="de">🇩🇪 Deutsch</option> 
+ 
+        </select> 
+ 
+    </div> 
+ 
+</nav> 
+ 
+<!-- HERO --> 
+ 
+<section class="hero"> 
+ 
+    <div class="hero-text"> 
+ 
+        <h1 id="title"> 
+            Premium <span class="gradient">Digital</span> Website 
+        </h1> 
+ 
+        <p id="desc"> 
+            Zamonaviy va juda chiroyli premium web sayt dizayni. 
+        </p> 
+ 
+        <div class="buttons"> 
+ 
+            <button class="btn btn1" id="btn1"> 
+                Boshlash 
+            </button> 
+ 
+            <button class="btn btn2" id="btn2"> 
+                Portfolio 
+            </button> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+    <div class="hero-card"> 
+ 
+        <div class="card"> 
+ 
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"> 
+ 
+            <h2 id="cardTitle"> 
+                Modern UI Design 
+            </h2> 
+ 
+            <p id="cardText"> 
+                Responsive va professional premium sayt. 
+            </p> 
+ 
+            <div class="boxes"> 
+ 
+                <div class="box"> 
+                    100% Responsive 
+                </div> 
+ 
+                <div class="box"> 
+                    Fast Speed 
+                </div> 
+ 
+                <div class="box"> 
+                    Modern UI 
+                </div> 
+ 
+                <div class="box"> 
+                    SEO Ready 
+                </div> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+</section> 
+ 
+<!-- SERVICES --> 
+ 
+<section class="services"> 
+ 
+    <div class="title"> 
+ 
+        <h2 id="serviceTitle"> 
+            Bizning Xizmatlar 
+        </h2> 
+ 
+        <p id="serviceDesc"> 
+            Professional xizmatlar 
+        </p> 
+ 
+    </div> 
+ 
+    <div class="service-grid">
+<div class="service"> 
+ 
+            <div class="icon">💻</div> 
+ 
+            <h3 id="s1"> 
+                Web Dizayn 
+            </h3> 
+ 
+            <p id="s1d"> 
+                Chiroyli va premium web dizaynlar. 
+            </p> 
+ 
+        </div> 
+ 
+        <div class="service"> 
+ 
+            <div class="icon">⚡</div> 
+ 
+            <h3 id="s2"> 
+                Tez Sayt 
+            </h3> 
+ 
+            <p id="s2d"> 
+                Juda tez ishlaydigan zamonaviy saytlar. 
+            </p> 
+ 
+        </div> 
+ 
+        <div class="service"> 
+ 
+            <div class="icon">📱</div> 
+ 
+            <h3 id="s3"> 
+                Responsive 
+            </h3> 
+ 
+            <p id="s3d"> 
+                Telefon va kompyuterlarda mukammal ishlaydi. 
+            </p> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+</section> 
+ 
+<footer> 
+    © 2026 DigitalX Premium Website 
+</footer> 
+ 
+<script> 
+ 
+var language = document.getElementById("language"); 
+ 
+var data = { 
+ 
+    uz:{ 
+        title:"Premium Digital Website", 
+        desc:"Zamonaviy va juda chiroyli premium web sayt dizayni.", 
+        btn1:"Boshlash", 
+        btn2:"Portfolio", 
+        cardTitle:"Modern UI Design", 
+        cardText:"Responsive va professional premium sayt.", 
+        serviceTitle:"Bizning Xizmatlar", 
+        serviceDesc:"Professional xizmatlar", 
+        s1:"Web Dizayn", 
+        s1d:"Chiroyli va premium web dizaynlar.", 
+        s2:"Tez Sayt", 
+        s2d:"Juda tez ishlaydigan zamonaviy saytlar.", 
+        s3:"Responsive", 
+        s3d:"Telefon va kompyuterlarda mukammal ishlaydi." 
+    }, 
+ 
+    en:{ 
+        title:"Premium Digital Website", 
+        desc:"Modern and beautiful premium website design.", 
+        btn1:"Start", 
+        btn2:"Portfolio", 
+        cardTitle:"Modern UI Design", 
+        cardText:"Responsive and professional premium website.", 
+        serviceTitle:"Our Services", 
+        serviceDesc:"Professional services", 
+        s1:"Web Design", 
+        s1d:"Beautiful premium web designs.", 
+        s2:"Fast Website", 
+        s2d:"Very fast modern websites.", 
+        s3:"Responsive", 
+        s3d:"Perfect on mobile and desktop." 
+    }, 
+ 
+    ru:{ 
+        title:"Премиум Веб Сайт", 
+        desc:"Современный и красивый дизайн сайта.", 
+        btn1:"Начать", 
+        btn2:"Портфолио", 
+        cardTitle:"Современный Дизайн", 
+        cardText:"Профессиональный адаптивный сайт.", 
+        serviceTitle:"Наши Услуги", 
+        serviceDesc:"Профессиональные услуги", 
+        s1:"Веб Дизайн", 
+        s1d:"Красивые премиум дизайны.", 
+        s2:"Быстрый Сайт", 
+        s2d:"Очень быстрые современные сайты.", 
+        s3:"Адаптивность", 
+        s3d:"Идеально работает на телефоне." 
+    }, 
+ 
+    tr:{ 
+        title:"Premium Dijital Website", 
+        desc:"Modern ve güzel premium web sitesi.", 
+        btn1:"Başla", 
+        btn2:"Portföy", 
+        cardTitle:"Modern UI Tasarım", 
+        cardText:"Profesyonel responsive website.", 
+        serviceTitle:"Hizmetlerimiz", 
+        serviceDesc:"Profesyonel hizmetler", 
+        s1:"Web Tasarım", 
+        s1d:"Güzel premium tasarımlar.", 
+        s2:"Hızlı Site", 
+        s2d:"Çok hızlı modern siteler.", 
+        s3:"Responsive", 
+        s3d:"Mobil ve bilgisayarda mükemmel." 
+    }, 
+ 
+    ar:{ 
+        title:"موقع رقمي احترافي", 
+        desc:"تصميم موقع عصري وجميل.", 
+        btn1:"ابدأ", 
+        btn2:"الأعمال", 
+        cardTitle:"تصميم حديث", 
+        cardText:"موقع احترافي متجاوب.", 
+        serviceTitle:"خدماتنا", 
+        serviceDesc:"خدمات احترافية", 
+        s1:"تصميم ويب", 
+        s1d:"تصاميم ويب احترافية.", 
+        s2:"موقع سريع", 
+        s2d:"مواقع سريعة وحديثة.", 
+        s3:"متجاوب", 
+        s3d:"يعمل بشكل ممتاز." 
+    }, 
+ 
+    fr:{ 
+        title:"Site Web Premium",
+ desc:"Design moderne et magnifique.", 
+        btn1:"Commencer", 
+        btn2:"Portfolio", 
+        cardTitle:"Design Moderne", 
+        cardText:"Site professionnel responsive.", 
+        serviceTitle:"Nos Services", 
+        serviceDesc:"Services professionnels", 
+        s1:"Web Design", 
+        s1d:"Beaux designs premium.", 
+        s2:"Site Rapide", 
+        s2d:"Sites modernes très rapides.", 
+        s3:"Responsive", 
+        s3d:"Parfait sur mobile." 
+    }, 
+ 
+    de:{ 
+        title:"Premium Webseite", 
+        desc:"Modernes und schönes Webdesign.", 
+        btn1:"Starten", 
+        btn2:"Portfolio", 
+        cardTitle:"Modernes Design", 
+        cardText:"Professionelle responsive Webseite.", 
+        serviceTitle:"Unsere Dienste", 
+        serviceDesc:"Professionelle Dienste", 
+        s1:"Webdesign", 
+        s1d:"Schöne Premium Designs.", 
+        s2:"Schnelle Webseite", 
+        s2d:"Sehr schnelle moderne Webseiten.", 
+        s3:"Responsive", 
+        s3d:"Perfekt auf Handy und PC." 
+    } 
+ 
+}; 
+ 
+language.addEventListener("change", function(){ 
+ 
+    var lang = data[this.value]; 
+ 
+    document.getElementById("title").innerHTML = lang.title; 
+    document.getElementById("desc").innerHTML = lang.desc; 
+    document.getElementById("btn1").innerHTML = lang.btn1; 
+    document.getElementById("btn2").innerHTML = lang.btn2; 
+    document.getElementById("cardTitle").innerHTML = lang.cardTitle; 
+    document.getElementById("cardText").innerHTML = lang.cardText; 
+    document.getElementById("serviceTitle").innerHTML = lang.serviceTitle; 
+    document.getElementById("serviceDesc").innerHTML = lang.serviceDesc; 
+    document.getElementById("s1").innerHTML = lang.s1; 
+    document.getElementById("s1d").innerHTML = lang.s1d; 
+    document.getElementById("s2").innerHTML = lang.s2; 
+    document.getElementById("s2d").innerHTML = lang.s2d; 
+    document.getElementById("s3").innerHTML = lang.s3; 
+    document.getElementById("s3d").innerHTML = lang.s3d; 
+ 
+}); 
+ 
+</script> 
+ 
+</body> 
+</html>
